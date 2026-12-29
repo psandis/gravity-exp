@@ -9,6 +9,7 @@ import { Html } from '@react-three/drei'
 import { BufferAttribute, BufferGeometry, Color, DoubleSide, Vector2, Vector3 } from 'three'
 import look from '../../../config/rocket/look.json'
 import { pathAhead } from '../../../physics/flight'
+import { isBehindBall } from '../../../physics/formulas'
 import ShaderSurface from './ShaderSurface'
 import pathVertexShader from './shaders/path.vert.glsl?raw'
 import pathFragmentShader from './shaders/path.frag.glsl?raw'
@@ -151,12 +152,22 @@ function Marker({ uniforms }) {
   </points>
 }
 
-function RocketMarker() {
+/** The dot at the rocket. It is hidden while the rocket is behind the world. */
+function RocketMarker({ flight, sceneState }) {
+  const group = useRef()
+  const { rocket, center } = useMemo(() => ({ rocket: new Vector3(), center: new Vector3() }), [])
   const uniforms = useMemo(() => ({
     markerSize: { value: settings.markerPx },
     color: { value: new Color(settings.flown.color) }
   }), [])
-  return <Marker uniforms={uniforms}/>
+  useFrame(({ camera }) => {
+    center.set(0, -flight.distance - pad.riseM, 0)
+    sceneState.isRocketBehindWorld = isBehindBall(camera.position, rocket, center, flight.world.radius)
+    group.current.visible = !sceneState.isRocketBehindWorld
+  })
+  useEffect(() => () => { sceneState.isRocketBehindWorld = false }, [sceneState])
+
+  return <group ref={group}><Marker uniforms={uniforms}/></group>
 }
 
 export default function FlightPath({ flight, sceneState }) {
@@ -164,6 +175,6 @@ export default function FlightPath({ flight, sceneState }) {
     <PathLine flight={flight} {...settings.flown} collectPoints={flownPath}/>
     <PathLine flight={flight} {...settings.ahead} collectPoints={aheadPath} dashed/>
     <LaunchPlace flight={flight} sceneState={sceneState}/>
-    <RocketMarker/>
+    <RocketMarker flight={flight} sceneState={sceneState}/>
   </>
 }

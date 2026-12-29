@@ -1,6 +1,6 @@
 {
   "name": "gravityexp",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "3D gravity explorer: a solar system that moves by gravity, and Starship launches from ten worlds",
   "keywords": ["solar-system", "threejs", "react-three-fiber", "orbital-mechanics", "3d", "webgl", "astronomy", "space", "rocket", "starship", "gravity", "simulation", "vite"],
   "author": "psandis",

@@ -117,9 +117,26 @@ export function timeFromLowest(gravityParameter, semiMajorAxis, eccentricity, an
   return meanAnomaly * Math.sqrt(semiMajorAxis ** 3 / gravityParameter)
 }
 
-/** Direction (0 = the lowest point, on the way down) where an orbit meets the ground. */
+/** Direction (0 = the lowest point) where the path is at a distance from the centre, on the way up. */
+export function angleAtDistance(orbitSize, eccentricity, distance) {
+  return Math.acos(clamp((orbitSize / distance - 1) / eccentricity, -1, 1))
+}
+
+/** Direction where the path meets the ground on the way down. */
 export function impactAngle(orbitSize, eccentricity, radius) {
-  return FULL_CIRCLE - Math.acos(clamp((orbitSize / radius - 1) / eccentricity, -1, 1))
+  return FULL_CIRCLE - angleAtDistance(orbitSize, eccentricity, radius)
+}
+
+/** Is a point behind a ball, seen from the camera? The points have x, y and z. */
+export function isBehindBall(camera, point, center, radius) {
+  const minus = (a, b) => [a.x - b.x, a.y - b.y, a.z - b.z]
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+  const toPoint = minus(point, camera)
+  const toCenter = minus(center, camera)
+  // Place on the line of sight that is nearest to the centre: 0 = the camera, 1 = the point.
+  const share = dot(toCenter, toPoint) / dot(toPoint, toPoint)
+  const nearestSquared = dot(toCenter, toCenter) - share ** 2 * dot(toPoint, toPoint)
+  return share > 0 && share < 1 && nearestSquared < radius ** 2
 }
 
 // ─── Planets ───────────────────────────────────────────────────────────────

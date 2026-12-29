@@ -171,6 +171,7 @@
   "bar": {
     "camera": "Camera",
     "views": {"chase": "Follow", "pad": "Launch pad", "onboard": "On board", "space": "Space"},
+    "rocketBehind": "The rocket is on the far side.",
     "rocketLost": "The rocket has left the picture. The Follow camera flies with it.",
     "pause": "Pause",
     "continue": "Continue",

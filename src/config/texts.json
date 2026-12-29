@@ -1,5 +1,10 @@
 {
   "brand": ["GRAVITY", "EXP"],
   "overview": "Solar system overview",
-  "solarSystem": "Solar System"
+  "solarSystem": "Solar System",
+  "rocketFailed": {
+    "title": "The rocket view did not open",
+    "text": "Check the connection and load the page again.",
+    "reload": "Reload"
+  }
 }

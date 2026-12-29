@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.2 - 2026-12-29
+
+### Added
+
+- The Space view tells when the rocket is on the far side of the world
+
+### Fixed
+
+- The path ahead went through the world after a launch straight up that escapes
+- The dot of the rocket was drawn on top of the world when the rocket was behind it
+- The page went black when the rocket view could not be loaded, for example on a page opened before a new release. The page now loads again and opens the same world, or shows a message with a Reload button
+
 ## 0.3.1 - 2026-12-29
 
 ### Changed

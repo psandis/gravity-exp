@@ -94,6 +94,10 @@ export default function RocketLab({ worldId, changeWorld, children }) {
 
   const isReady = launchClock.phase === 'ready'
   const isOver = flight.status !== 'flying'
+  // Tells where the rocket is when a camera that stands still does not show it.
+  let note = null
+  if (view === 'space' && sceneState.isRocketBehindWorld) note = texts.bar.rocketBehind
+  else if ((view === 'pad' || view === 'space') && !sceneState.isRocketInPicture) note = texts.bar.rocketLost
   // A mouse click does not leave a button selected. Otherwise Space would press it again instead of pausing.
   function keepKeysFree(event) {
     if (event.target.closest('button')) event.preventDefault()
@@ -118,7 +122,7 @@ export default function RocketLab({ worldId, changeWorld, children }) {
     {openPanel === 'about' && <RocketInfoPanel close={closePanel}/>}
     {launchClock.phase === 'countdown' &&
       <div className="count" aria-live="assertive">{Math.ceil(launchClock.countdown)}</div>}
-    {(view === 'pad' || view === 'space') && launchClock.phase === 'flight' && !sceneState.isRocketInPicture && <p className="viewNote" role="status">{texts.bar.rocketLost}</p>}
+    {launchClock.phase === 'flight' && note && <p className={view === 'space' ? 'viewNote belowLegend' : 'viewNote'} role="status">{note}</p>}
     {view === 'space' && launchClock.phase === 'flight' && <PathLegend flight={flight}/>}
     {isOver && !resultClosed && !openPanel &&
       <ResultCard flight={flight} tryAgain={reset} close={() => setResultClosed(true)}/>}

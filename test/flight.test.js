@@ -129,3 +129,22 @@ test('every world has a fixed place for the Space camera, far enough to see the 
     assert.ok(Number.isFinite(spaceCamera.turnDeg) && Number.isFinite(spaceCamera.riseDeg), id)
   }
 })
+
+test('the path ahead never goes through the world', () => {
+  for (const world of worldIds) for (const goal of ['orbit', 'escape', 'up']) {
+    const flight = createFlight({ ...rules.start, world, goal, thrust: 200 })
+    const { radius } = flight.world
+    let step = 0
+    while (flight.time < 1500 && !['fell', 'grounded'].includes(flight.status)) {
+      flight.advance(flight.engineOn ? 0.25 : 4)
+      if (step++ % 40) continue
+      let last = null
+      pathAhead(flight, (_, x, y) => {
+        // The middle of two points shows a line that jumps through the world.
+        const lowest = last ? Math.hypot((x + last[0]) / 2, (y + last[1]) / 2) : radius
+        assert.ok(lowest > radius * 0.999, `${world}, ${goal}, ${Math.round(flight.time)} s`)
+        last = [x, y]
+      })
+    }
+  }
+})

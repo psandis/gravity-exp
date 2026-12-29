@@ -6,10 +6,11 @@ import settings from './config/solar/settings.json'
 import intro from './config/solar/intro.json'
 import { createSimulation } from './physics/solar'
 import SolarView from './views/solar/SolarView'
+import RocketGuard, { loadRocketLab, worldToReopen } from './views/rocket/RocketGuard'
 import Header from './views/shared/Header'
 import './styles/app.css'
 
-const RocketLab = lazy(() => import('./views/rocket/RocketLab'))
+const RocketLab = lazy(loadRocketLab)
 
 /** The intro is shown on the first visit. A browser can refuse to remember it, and then it is shown again. */
 function isIntroSeen() {
@@ -23,7 +24,7 @@ export default function App() {
   const [hasIntro, setHasIntro] = useState(() => !isIntroSeen())
   const [simulation, setSimulation] = useState(() => createSimulation())
   const [focus, setFocus] = useState({ id: settings.startBody })
-  const [rocketWorld, setRocketWorld] = useState(null) // null = solar system view
+  const [rocketWorld, setRocketWorld] = useState(worldToReopen) // null = solar system view
 
   function showSolarSystem() {
     setFocus({ id: null })
@@ -45,7 +46,9 @@ export default function App() {
     return <SolarView {...{ simulation, setSimulation, focus, setFocus, hasIntro, finishIntro, playIntro }} launchFrom={setRocketWorld}/>
   }
   const header = <Header {...{ rocketWorld, showSolarSystem, playIntro }} launchFrom={setRocketWorld}/>
-  return <Suspense fallback={<main>{header}</main>}>
-    <RocketLab worldId={rocketWorld} changeWorld={setRocketWorld}>{header}</RocketLab>
-  </Suspense>
+  return <RocketGuard worldId={rocketWorld} header={header}>
+    <Suspense fallback={<main>{header}</main>}>
+      <RocketLab worldId={rocketWorld} changeWorld={setRocketWorld}>{header}</RocketLab>
+    </Suspense>
+  </RocketGuard>
 }

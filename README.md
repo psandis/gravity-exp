@@ -144,6 +144,7 @@ gravityexp/
 │   ├── config/                    Data, settings and texts as JSON
 │   │   ├── planets.json           Facts of every body
 │   │   ├── orbits.json            Orbits and gravity of the solar system
+│   │   ├── app.json               Name for remembering the world over a reload
 │   │   ├── icons.json             Drawings of the button icons
 │   │   ├── units.json             Units and decimals of the readings
 │   │   ├── texts.json             Texts of the top bar

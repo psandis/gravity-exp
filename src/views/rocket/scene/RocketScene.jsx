@@ -46,6 +46,7 @@ export function createSceneState() {
     rocketMiddle: 0,                     // middle of the visible rocket, metres from the bottom of the stack
     onlyShip: false,
     isRocketInPicture: true,
+    isRocketBehindWorld: false,          // only in the space view
     padPosition: new Vector2(),
     flame: { power: 0, air: 1, booster: true },
     cameraUp: new Vector3(0, 1, 0),

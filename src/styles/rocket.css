@@ -697,6 +697,10 @@
 }
 
 /* What the lines of the Space view mean. */
+.viewNote.belowLegend {
+  top: calc(var(--header, 56px) + 56px);
+}
+
 .pathLegend {
   position: absolute;
   z-index: 2;

@@ -547,6 +547,8 @@ export function compareWorlds(settings) {
   return worldIds.map(id => flyToEnd({ ...settings, world: id }))
 }
 
+const ROUNDING_ROOM = 1.000001 // the last point is exactly at the limit
+
 /**
  * The path the rocket would follow if the engines stopped now.
  * Calls addPoint(index, x, y) for each point and returns how many there were.
@@ -568,7 +570,15 @@ export function pathAhead(flight, addPoint, pointCount = rules.display.aheadPoin
   const fromLow = (((Math.atan2(y, x) - lowAngle) * direction) % formulas.FULL_CIRCLE + formulas.FULL_CIRCLE) % formulas.FULL_CIRCLE
 
   const comesDown = eccentricity < 1 && size / (1 + eccentricity) < radius
-  const sweep = comesDown ? formulas.impactAngle(size, eccentricity, radius) - fromLow : formulas.FULL_CIRCLE
+  // A path that goes very far, or never comes back, is drawn only up to the limit. Beyond it the same
+  // formula would give the other half of the curve, which goes through the world.
+  const limit = rules.display.aheadMaxRadii * radius
+  const highest = eccentricity < 1 ? size / (1 - eccentricity) : Infinity
+  const isRising = fromLow < Math.PI
+  let sweep = formulas.FULL_CIRCLE
+  if (highest > limit && isRising) sweep = formulas.angleAtDistance(size, eccentricity, limit) - fromLow
+  else if (comesDown) sweep = formulas.impactAngle(size, eccentricity, radius) - fromLow
+  if (sweep <= 0) return 0
   const semiMajorAxis = size / (1 - eccentricity ** 2)
   const secondsAt = place => formulas.timeFromLowest(mu, semiMajorAxis, eccentricity, place)
   const startSeconds = comesDown ? secondsAt(fromLow) : 0
@@ -578,7 +588,7 @@ export function pathAhead(flight, addPoint, pointCount = rules.display.aheadPoin
     const place = fromLow + sweep * index / (pointCount - 1)
     const divider = 1 + eccentricity * Math.cos(place)
     const pointDistance = size / divider
-    if (divider <= 0 || pointDistance > rules.display.aheadMaxRadii * radius) break
+    if (divider <= 0 || pointDistance > limit * ROUNDING_ROOM) break
     const groundTurn = comesDown ? rotation * (secondsAt(place) - startSeconds) : 0
     const angle = lowAngle + direction * place + groundTurn
     addPoint(drawn, Math.cos(angle) * pointDistance, Math.sin(angle) * pointDistance)

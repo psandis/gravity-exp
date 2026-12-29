@@ -226,3 +226,36 @@ input[type=number]{width:80px;padding:8px}
     animation: none;
   }
 }
+
+/* Message when a view cannot be opened. */
+.failed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: var(--edge);
+  text-align: center;
+}
+
+.failed h1 {
+  font-size: 28px;
+}
+
+.failed p {
+  margin: 0;
+}
+
+.failed button {
+  min-height: 46px;
+  padding: 0 24px;
+  background: #ff8a3c;
+  color: #1a0b02;
+  border-radius: 3px;
+}
+
+/* The top bar without the buttons of a view: everything stays on the left. */
+header:not(:has(nav)) {
+  justify-content: flex-start;
+}
