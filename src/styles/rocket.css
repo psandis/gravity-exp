@@ -1,0 +1,830 @@
+/* Styles of the rocket view. Shared colours and buttons are in app.css. */
+
+.rocketLab::before {
+  background: linear-gradient(180deg,#000a,transparent 14%,transparent 84%,#0207);
+}
+
+/* The menu stays in the same place as in the solar system view. */
+.rocketLab header {
+  justify-content: flex-start;
+}
+
+.rocketPanel {
+  position: absolute;
+  z-index: 2;
+  top: 74px;
+  max-height: calc(100dvh - var(--bar) - 90px);
+  overflow: auto;
+  padding: 14px 16px;
+  background: linear-gradient(115deg,#080e17ee,#0a121bcc);
+  border-top: 1px solid #7594a899;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.setup,
+.telemetry {
+  left: var(--edge);
+  width: 300px;
+}
+
+.effects {
+  right: var(--edge);
+  width: 264px;
+}
+
+.rocketTitle h1 {
+  margin: 0;
+}
+
+.rocketPanel h3,
+.rocketInfo h3 {
+  margin: 16px 0 6px;
+}
+
+.rocketPanel h3:first-child {
+  margin-top: 0;
+}
+
+.rocketPanel p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 2px;
+  margin: 12px -6px;
+}
+
+.worlds button {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  padding: 6px 0;
+  border-radius: 3px;
+}
+
+.worlds button[aria-checked=true] {
+  background: #203553;
+  color: #fff;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.choice>span,
+.slider>span,
+.check {
+  color: var(--muted);
+}
+
+.choice>div,
+.flightTime [role=radiogroup],
+.views {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.choice button,
+.flightTime [role=radiogroup] button,
+.views button {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 0;
+}
+
+.rocketLab [role=radio]:hover {
+  background: #1a2a3f;
+}
+
+.choice [aria-checked=true],
+.flightTime [aria-checked=true],
+.views [aria-checked=true] {
+  background: #2b4a70;
+  color: #fff;
+}
+
+.slider {
+  display: block;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.slider>span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.slider strong {
+  color: #fff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input[type=range] {
+  width: 100%;
+  display: block;
+  margin: 9px 0 4px;
+}
+
+.slider small {
+  color: #ffb066;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  min-height: 30px;
+  cursor: pointer;
+}
+
+.needs {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 4px;
+}
+
+.need {
+  margin: 9px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.need>div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.need strong {
+  color: #fff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.need strong.good {
+  color: #8fe0a6;
+}
+
+.need strong.bad,
+.rocketPanel dd.warn {
+  color: #ff9d84;
+}
+
+.track {
+  position: relative;
+  height: 6px;
+  background: #ffffff1c;
+  margin-top: 6px;
+  border-radius: 3px;
+}
+
+.track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: #58a3ff;
+}
+
+.track i.good {
+  background: #55b877;
+}
+
+.track i.bad {
+  background: #e0694c;
+}
+
+.track b {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #fff;
+}
+
+.launch {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  background: #ff8a3c;
+  color: #1a0b02;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 3px;
+}
+
+.rocketLab .launch:hover {
+  background: #ffa865;
+  color: #1a0b02;
+}
+
+.time {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.time strong {
+  font: 600 22px ui-monospace,Menlo,monospace;
+}
+
+.time small {
+  text-align: right;
+  letter-spacing: .4px;
+}
+
+.rocketPanel dt,
+.rocketPanel dd {
+  padding: 3px 0;
+}
+
+.events {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.events li {
+  display: flex;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.events time {
+  color: var(--blue);
+  font-family: ui-monospace,Menlo,monospace;
+  font-weight: 400;
+}
+
+.events span {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.headline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.headline strong {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.headline span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.curve {
+  width: 100%;
+  display: block;
+  margin: 6px 0 4px;
+}
+
+.map {
+  width: 100%;
+  height: 150px;
+  display: block;
+}
+
+.rocketInfo,
+.compare {
+  top: 74px;
+}
+
+.compare {
+  width: min(660px,94vw);
+}
+
+.rocketInfo table,
+.compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rocketLab th,
+.rocketLab td {
+  padding: 6px 8px 6px 0;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.rocketLab th:first-child {
+  text-align: left;
+  color: var(--muted);
+}
+
+.rocketLab thead th {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.compare th button {
+  min-height: 28px;
+  font-weight: 500;
+}
+
+.compare tr[aria-current=true] {
+  background: #20355366;
+}
+
+.compare .result {
+  text-align: left;
+}
+
+.compare .orbiting,
+.compare .escaped {
+  color: #8fe0a6;
+}
+
+.compare .fell {
+  color: #ffc27a;
+}
+
+.compare .grounded {
+  color: #ff9d84;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.rocketInfo ul {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+
+.rocketInfo p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.count {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 20%;
+  transform: translateX(-50%);
+  font-size: clamp(64px,12vw,130px);
+  font-weight: 200;
+  text-shadow: 0 0 30px #000a;
+  pointer-events: none;
+}
+
+.result-card {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(var(--bar) + 20px);
+  transform: translateX(-50%);
+  width: min(460px,calc(100vw - 24px));
+  padding: 16px 20px;
+  background: #0b1019f2;
+  border: 1px solid var(--line);
+  border-top: 3px solid #55b877;
+  box-shadow: 0 18px 45px #0008;
+}
+
+.result-card.fell {
+  border-top-color: #ffb066;
+}
+
+.result-card.grounded {
+  border-top-color: #e0694c;
+}
+
+.result-card .panel-title {
+  margin-bottom: 4px;
+}
+
+.result-card p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.peaks {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+}
+
+.peaks dt,
+.peaks dd {
+  padding: 0;
+  text-align: left;
+  font-size: 12px;
+}
+
+.peaks dd {
+  font-size: 14px;
+  color: #fff;
+}
+
+.rocketBar {
+  gap: 16px;
+}
+
+.flightTime,
+.infos {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.flightTime button:disabled {
+  opacity: .25;
+}
+
+.infos button {
+  font-size: 13px;
+  color: var(--blue);
+}
+
+@media(max-width:1180px) {
+  .effects {
+    width: 226px;
+  }
+  .setup,
+  .telemetry {
+    width: 270px;
+  }
+  .infos {
+    gap: 10px;
+  }
+  .flightTime [role=radiogroup] button,
+  .views button {
+    padding: 0 7px;
+  }
+}
+
+@media(max-width:899px) {
+  :root:has(.rocketLab) {
+    --bar: 128px;
+  }
+  .rocketBar {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: var(--bar);
+  }
+  .rocketLab .effects {
+    display: none;
+  }
+  .setup,
+  .telemetry {
+    left: 0;
+    width: 100%;
+    top: auto;
+    bottom: var(--bar);
+    max-height: 46dvh;
+  }
+  .telemetry {
+    max-height: 31dvh;
+  }
+  .worlds {
+    grid-template-columns: repeat(10,64px);
+    overflow-x: auto;
+  }
+  .views,
+  .flightTime,
+  .infos {
+    width: 100%;
+    justify-content: center;
+  }
+  .views button {
+    flex: 1;
+  }
+  .rocketLab .launch {
+    position: sticky;
+    bottom: 0;
+  }
+  .result-card {
+    bottom: calc(var(--bar) + 8px);
+  }
+  .peaks {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+.placeLabel {
+  margin: -10px 0 0 14px;
+  font-size: 13px;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000, 0 0 6px #000;
+  pointer-events: none;
+}
+
+/* Long engine names go on two lines, so the table fits the panel. */
+.rocketInfo table td,
+.rocketInfo table th {
+  white-space: normal;
+}
+
+.rocketLab .compare th:nth-child(2) {
+  text-align: left;
+}
+
+.flightTime button {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .rocketBar .flightTime {
+    gap: 6px;
+  }
+
+  .flightTime [role=radiogroup] button {
+    padding: 0 5px;
+  }
+}
+
+/* Tells why the picture is from another camera than the chosen one. */
+.viewNote {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(var(--header, 56px) + 16px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  background: #0a1019cc;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Help for a rocket that is too heavy, and the calculation behind it. */
+.liftHelp {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.liftHelp p {
+  margin: 0;
+  color: #ff9f80;
+}
+
+.liftHelp button {
+  justify-content: flex-start;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+}
+
+.liftHelp button::first-letter {
+  text-transform: uppercase;
+}
+
+.sums {
+  margin: 8px 0 12px;
+  font-size: 13px;
+}
+
+.sums summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+
+.rocketPanel .sums dl {
+  display: block;
+  margin: 8px 0 0;
+}
+
+.rocketPanel .sums dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.sums dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sums small {
+  display: block;
+  font-size: 11px;
+}
+
+/* The scale under the thrust slider. --thumb is the width of the slider knob: its middle, not its edge, points at the value. */
+.thrustControl {
+  --thumb: 16px;
+  --bad: #ff6b4a;
+  --good: #4fc97a;
+  --over: #ffb066;
+}
+
+.thrustScale {
+  position: relative;
+  height: 24px;
+  margin: 0 calc(var(--thumb) / 2);
+}
+
+.thrustScale .zones {
+  position: relative;
+  height: 5px;
+}
+
+.thrustScale b {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 11px;
+  margin-left: -1px;
+  background: #fff;
+}
+
+.thrustScale span {
+  position: absolute;
+  top: 9px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.thrustControl p {
+  margin: 2px 0 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.thrustControl p.good {
+  color: var(--good);
+}
+
+.thrustControl p.bad {
+  color: var(--bad);
+}
+
+/* Launch stays in sight also when the panel is too long for the window. */
+.setup > .launch {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* What the lines of the Space view mean. */
+.pathLegend {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 72px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 6px 12px;
+  list-style: none;
+  background: #0a1019cc;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pathLegend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pathLegend i {
+  width: 24px;
+  border-top: 3px solid;
+}
+
+.pathLegend .dashed {
+  border-top-style: dashed;
+}
+
+@media (max-width: 480px) {
+  .pathLegend {
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+/* Round gauges at the top of the flight data. Two big ones, and three small ones below them. */
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px 6px;
+  margin: 10px 0;
+}
+
+.gauge {
+  grid-column: span 2;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.gauge.isBig {
+  grid-column: span 3;
+}
+
+.gauge svg {
+  width: 100%;
+  max-width: 84px;
+}
+
+.gauge.isBig svg {
+  max-width: 132px;
+}
+
+.gauge path {
+  fill: none;
+  stroke-width: 5;
+}
+
+.gauge .scale { stroke: #ffffff26; }
+.gauge .reading { stroke: #58a3ff; }
+.gauge .danger { stroke: #ff6b4a80; }
+.gauge .tick { stroke: #ffffff66; stroke-width: 1; }
+.gauge .mark { stroke: #fff; stroke-width: 2; }
+.gauge .needle { stroke: #ffb066; stroke-width: 2.5; stroke-linecap: round; }
+.gauge circle { fill: #ffb066; }
+.gauge.isInDanger .reading { stroke: #ff6b4a; }
+.gauge.isInDanger strong { color: #ff9f80; }
+
+.gauge strong {
+  margin-top: -6px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gauge.isBig strong {
+  margin-top: -14px;
+  font-size: 19px;
+}
+
+.gauge span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gauge small {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* All the data is there in a narrow window too: the two panels are one list that scrolls. */
+.flightPanels {
+  display: contents;
+}
+
+@media (max-width: 899px) {
+  .flightPanels {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: var(--bar);
+    max-height: 46dvh;
+    overflow: auto;
+  }
+
+  .rocketLab .flightPanels .rocketPanel {
+    display: block;
+    position: static;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+}

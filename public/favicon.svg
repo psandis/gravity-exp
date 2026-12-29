@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#fff">
+  <!-- The logo of the top bar (src/views/shared/Header.jsx), with thicker lines on a dark background for small sizes. -->
+  <rect width="48" height="48" rx="10" fill="#0a1019" stroke="none"/>
+  <g transform="translate(5 5) scale(.905)">
+    <circle cx="21" cy="21" r="12.5" stroke-width="3"/>
+    <ellipse cx="21" cy="21" rx="22" ry="5.3" transform="rotate(-39 21 21)" stroke-width="2.6"/>
+    <circle cx="35" cy="7" r="4" fill="#9adfff" stroke="none"/>
+  </g>
+</svg>

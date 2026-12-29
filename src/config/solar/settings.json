@@ -1,0 +1,24 @@
+{
+  "startBody": "earth",
+  "order": ["sun", "mercury", "venus", "earth", "moon", "iss", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"],
+  "narrowBelowPx": 740,
+  "zoomStep": {"in": 0.8, "out": 1.25},
+  "weight": {"firstKg": 70, "mostKg": 1000000},
+  "panelEdges": {"topPx": 56, "bottomPx": 66},
+  "tooltip": {"rightPx": 15, "downPx": 12, "edgePx": 5},
+  "wikipedia": {
+    "summary": "https://en.wikipedia.org/api/rest_v1/page/summary/",
+    "article": "https://en.wikipedia.org/wiki/"
+  },
+  "canvas": {"camera": {"position": [0, 40, 80], "fov": 44, "near": 0.008, "far": 1600}, "pixelRatio": [1, 1.75]},
+  "defaultRate": 0,
+  "daysPerSecond": [0.000011574074074074073, 0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20],
+  "display": {
+    "orbits": true,
+    "labels": true,
+    "clock": true,
+    "opacity": 0.32,
+    "brightness": 0.18
+  }
+}
+

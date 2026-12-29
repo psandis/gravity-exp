@@ -1,0 +1,193 @@
+{
+  "earth": {
+    "place": "Starbase, Texas",
+    "latitude": 26,
+    "longitude": -97.16,
+    "ground": "coast",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "air": {"name": "Nitrogen and oxygen", "pressurePa": 101325, "density": 1.217, "scaleHeightKm": 8.5, "molarMass": 28.97, "heatRatio": 1.4},
+    "sky": {"rayleigh": [0.0058, 0.0135, 0.0331], "haze": [0.004, 0.004, 0.004], "hazeHeightKm": 1.2},
+    "colors": ["#b8a582", "#6f7d4a", "#0d3350"],
+    "considerations": [
+      {
+        "title": "Most of the rocket is fuel",
+        "text": "Reaching orbit takes about 9.4 km/s with the losses on the way. That is why nine tenths of a full Starship is propellant."
+      },
+      {"title": "Thick air at the start", "text": "The rocket climbs almost straight up first and turns sideways only where the air is thin."},
+      {
+        "title": "Further than orbit",
+        "text": "With cargo on board the ship reaches orbit nearly empty. For the Moon and Mars the plan is to refuel it in orbit."
+      }
+    ],
+    "clouds": {"heightKm": 6, "cover": 0.42, "color": "#ffffff"}
+  },
+  "moon": {
+    "place": "Sea of Tranquility",
+    "latitude": 0.7,
+    "longitude": 23.5,
+    "ground": "dust",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "colors": ["#8b8781", "#6c6964", "#4c4a47"],
+    "considerations": [
+      {
+        "title": "No air",
+        "text": "There is no drag, so the rocket can turn sideways at once. There is also no air to slow down a landing: all of it takes fuel."
+      },
+      {
+        "title": "Dust",
+        "text": "Engine exhaust throws sharp dust and stones far away at high speed. A landing pad or engines high on the ship keep them down."
+      },
+      {
+        "title": "Fuel must be brought",
+        "text": "There is ice in shaded craters near the poles, which could give oxygen and hydrogen. Carbon for methane is scarce."
+      },
+      {"title": "Heat and cold", "text": "The ground goes from about −178 °C to +117 °C, which makes it hard to keep cold propellant in the tanks."}
+    ]
+  },
+  "mars": {
+    "place": "Arcadia Planitia",
+    "latitude": 40,
+    "longitude": -158,
+    "ground": "desert",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "air": {"name": "Carbon dioxide", "pressurePa": 636, "density": 0.016, "scaleHeightKm": 11, "molarMass": 43.49, "heatRatio": 1.3},
+    "sky": {"rayleigh": [5e-05, 0.00012, 0.00028], "haze": [0.028, 0.0205, 0.0125], "hazeHeightKm": 11},
+    "colors": ["#a85f38", "#7d4227", "#c98a5a"],
+    "considerations": [
+      {
+        "title": "The ship is enough",
+        "text": "Gravity is 38 % of Earth's and the air is thin, so the plan is to leave Mars with the ship alone, without the booster."
+      },
+      {
+        "title": "Fuel can be made there",
+        "text": "Methane and oxygen can be made from the carbon dioxide of the air and from water ice. Filling the tanks takes a lot of power and a long time."
+      },
+      {"title": "Air is thin, but not nothing", "text": "It heats a landing ship but slows it down too little, so the engines must do the last part."},
+      {"title": "The right time", "text": "Earth and Mars are well placed for the trip about every 26 months."}
+    ]
+  },
+  "mercury": {
+    "place": "Caloris Basin",
+    "latitude": 30,
+    "longitude": 162,
+    "ground": "dust",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "colors": ["#7d7771", "#5d5854", "#3e3b38"],
+    "considerations": [
+      {
+        "title": "Heat",
+        "text": "The day side reaches about 430 °C. Liquid methane and oxygen would boil away without very good insulation or a launch at night."
+      },
+      {"title": "The Sun pulls", "text": "Leaving Mercury is easy, but climbing away from the Sun to Earth takes much more speed."},
+      {"title": "No air", "text": "Nothing slows a landing down, so arriving takes as much fuel as leaving."}
+    ]
+  },
+  "venus": {
+    "place": "Near the Venera 14 site",
+    "latitude": -13,
+    "longitude": -50,
+    "ground": "basalt",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "air": {"name": "Carbon dioxide", "pressurePa": 9200000, "density": 65, "scaleHeightKm": 15.9, "molarMass": 43.45, "heatRatio": 1.2},
+    "sky": {"rayleigh": [0.0004, 0.0004, 0.0003], "haze": [0.03, 0.03, 0.03], "hazeColor": [1, 0.6, 0.22], "hazeHeightKm": 22},
+    "colors": ["#8a5a2c", "#5e3b1c", "#a9743a"],
+    "considerations": [
+      {
+        "title": "Pressure of the deep sea",
+        "text": "92 bar is the pressure at about 900 m under water. The tanks of Starship would be crushed. The simulation leaves this out."
+      },
+      {"title": "The engines lose their push", "text": "Exhaust has to push against that pressure, so Raptor gives only about half of its thrust."},
+      {"title": "464 °C", "text": "It is hot enough to melt lead. Electronics fail in hours, and cold propellant boils."},
+      {
+        "title": "Start from the clouds",
+        "text": "At about 50 km the pressure and temperature are close to those on Earth. A rocket hanging from a balloon there has been studied."
+      }
+    ],
+    "clouds": {"heightKm": 58, "cover": 1, "color": "#e3c07c"}
+  },
+  "jupiter": {
+    "place": "Floating platform at 1 bar",
+    "latitude": 0,
+    "longitude": 0,
+    "ground": "clouds",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "air": {"name": "Hydrogen and helium", "pressurePa": 100000, "density": 0.16, "scaleHeightKm": 27, "molarMass": 2.22, "heatRatio": 1.43},
+    "sky": {"rayleigh": [0.0007, 0.0016, 0.004], "haze": [0.004, 0.0035, 0.0028], "hazeHeightKm": 14},
+    "colors": ["#cfae87", "#a87449", "#e9dcc3"],
+    "considerations": [
+      {"title": "No ground", "text": "The platform is imaginary. Below it the gas only gets denser and hotter."},
+      {
+        "title": "Too heavy to lift",
+        "text": "Everything weighs two and a half times what it does on Earth, so a full Starship does not leave the platform."
+      },
+      {"title": "Out of reach", "text": "Escaping takes nearly 60 km/s. No chemical rocket has come close to that from a standstill."},
+      {"title": "Radiation", "text": "The radiation belts around Jupiter would kill a crew and damage electronics."}
+    ]
+  },
+  "saturn": {
+    "place": "Floating platform at 1 bar",
+    "latitude": 0,
+    "longitude": 0,
+    "ground": "clouds",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "air": {"name": "Hydrogen and helium", "pressurePa": 100000, "density": 0.19, "scaleHeightKm": 59.5, "molarMass": 2.07, "heatRatio": 1.43},
+    "sky": {"rayleigh": [0.0008, 0.0017, 0.0036], "haze": [0.0045, 0.0038, 0.0026], "hazeHeightKm": 30},
+    "colors": ["#d9c08f", "#b99a63", "#efe2bd"],
+    "considerations": [
+      {
+        "title": "It lifts, but does not get away",
+        "text": "Gravity at the clouds is close to Earth's, so the rocket rises. The planet is so large that orbit still takes about 25 km/s."
+      },
+      {"title": "Fast rotation helps", "text": "At the equator the clouds already move at almost 10 km/s, which is a head start for a launch eastwards."},
+      {"title": "The rings", "text": "The path has to stay clear of the ring plane near the planet."}
+    ]
+  },
+  "uranus": {
+    "place": "Floating platform at 1 bar",
+    "latitude": 0,
+    "longitude": 0,
+    "ground": "clouds",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "air": {"name": "Hydrogen and helium", "pressurePa": 100000, "density": 0.42, "scaleHeightKm": 27.7, "molarMass": 2.64, "heatRatio": 1.45},
+    "sky": {"rayleigh": [0.0008, 0.0026, 0.0052], "haze": [0.0016, 0.003, 0.0034], "hazeHeightKm": 14},
+    "colors": ["#9fd3d8", "#79b3bd", "#c9ecec"],
+    "considerations": [
+      {
+        "title": "Lighter than Earth",
+        "text": "Gravity at the clouds is about 90 % of Earth's. The size of the planet is what makes orbit hard, not the weight on the platform."
+      },
+      {"title": "Cold", "text": "At −197 °C methane freezes. The propellant would need heating instead of cooling."},
+      {"title": "Fuel in the air", "text": "There is methane in the atmosphere, but no free oxygen to burn it with."}
+    ]
+  },
+  "neptune": {
+    "place": "Floating platform at 1 bar",
+    "latitude": 0,
+    "longitude": 0,
+    "ground": "clouds",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "air": {"name": "Hydrogen and helium", "pressurePa": 100000, "density": 0.45, "scaleHeightKm": 19.7, "molarMass": 2.6, "heatRatio": 1.45},
+    "sky": {"rayleigh": [0.0007, 0.0024, 0.0072], "haze": [0.0012, 0.002, 0.0034], "hazeHeightKm": 10},
+    "colors": ["#4f7fd0", "#3560b4", "#9fbdf0"],
+    "considerations": [
+      {"title": "Wind", "text": "Winds reach about 580 m/s, among the fastest in the Solar System. The simulation leaves wind out."},
+      {"title": "Orbit is out of reach", "text": "Orbit takes about 16 km/s, more than Starship has."},
+      {"title": "Cold", "text": "At −201 °C methane freezes. The propellant would need heating instead of cooling."}
+    ]
+  },
+  "pluto": {
+    "place": "Sputnik Planitia",
+    "latitude": 25,
+    "longitude": 175,
+    "ground": "ice",
+    "spaceCamera": {"distanceRadii": 3.1, "turnDeg": 0, "riseDeg": 69},
+    "air": {"name": "Nitrogen", "pressurePa": 1.3, "density": 0.0001, "scaleHeightKm": 18, "molarMass": 28, "heatRatio": 1.4},
+    "sky": {"rayleigh": [6e-06, 1.3e-05, 3e-05], "haze": [1.5e-05, 2.2e-05, 3.5e-05], "hazeHeightKm": 40},
+    "colors": ["#d8c7ae", "#b89d7f", "#efe6d8"],
+    "considerations": [
+      {"title": "Almost no weight", "text": "A 70 kg person weighs as much as 4 kg on Earth. A small part of the thrust is enough."},
+      {"title": "The ground boils", "text": "The plain is frozen nitrogen. Hot exhaust would turn it into gas under the rocket."},
+      {"title": "The distance", "text": "Leaving is the easy part. New Horizons took nine and a half years to get here from Earth."}
+    ]
+  }
+}

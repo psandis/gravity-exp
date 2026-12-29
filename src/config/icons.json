@@ -1,0 +1,22 @@
+{
+  "sizePx": 20,
+  "lineWidth": 1.8,
+  "filled": ["play", "pause", "faster", "slower"],
+  "drawings": {
+    "search": "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6",
+    "layers": "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+    "expand": "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6",
+    "plus": "M4 12h16M12 4v16",
+    "minus": "M4 12h16",
+    "center": "M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M12 1v6m0 10v6M1 12h6m10 0h6",
+    "right": "M8 5l7 7-7 7",
+    "left": "M16 5l-7 7 7 7",
+    "close": "M5 5l14 14M19 5L5 19",
+    "pause": "M7 5h3v14H7zM14 5h3v14h-3z",
+    "play": "M7 4l13 8-13 8z",
+    "faster": "M3 5l9 7-9 7zM12 5l9 7-9 7z",
+    "slower": "M21 5l-9 7 9 7zM12 5l-9 7 9 7z",
+    "reset": "M4 5v6h6M4 11a8 8 0 1 1 1 6",
+    "down": "M5 9l7 7 7-7"
+  }
+}

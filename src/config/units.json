@@ -1,0 +1,23 @@
+{
+  "locale": "en-US",
+  "missing": "—",
+  "ratioDigits": 2,
+  "distance": [
+    {"below": 1000, "divideBy": 1, "decimals": 0, "unit": "m"},
+    {"below": 100000, "divideBy": 1000, "decimals": 1, "unit": "km"},
+    {"below": 1000000000, "divideBy": 1000, "decimals": 0, "unit": "km"},
+    {"divideBy": 1000000000, "decimals": 1, "unit": "M km"}
+  ],
+  "speed": [
+    {"below": 1000, "divideBy": 1, "decimals": 0, "unit": "m/s"},
+    {"divideBy": 1000, "decimals": 2, "unit": "km/s"}
+  ],
+  "pressure": [
+    {"below": 0.01, "divideBy": 1, "decimals": 0, "unit": "Pa"},
+    {"below": 100, "divideBy": 1, "decimals": 2, "unit": "Pa"},
+    {"below": 100000, "divideBy": 100, "decimals": 1, "unit": "mbar"},
+    {"below": 1000000, "divideBy": 100000, "decimals": 1, "unit": "bar"},
+    {"divideBy": 100000, "decimals": 0, "unit": "bar"}
+  ],
+  "days": "{days} d {time}"
+}

@@ -1,0 +1,101 @@
+{
+  "header": {
+    "explore": "Explore",
+    "view": "View",
+    "viewLabel": "View settings",
+    "fullscreen": "Fullscreen",
+    "fullscreenLabel": "Toggle fullscreen"
+  },
+  "explore": {
+    "label": "Destinations",
+    "title": "Explore",
+    "close": "Close destinations",
+    "find": "Find a destination",
+    "overview": "Solar system overview",
+    "nothing": "No matching destinations."
+  },
+  "view": {
+    "title": "View settings",
+    "close": "Close settings",
+    "switches": {"orbits": "Orbit paths", "labels": "Overview labels", "clock": "Simulation clock"},
+    "sliders": {
+      "opacity": {"label": "Orbit opacity", "most": 1},
+      "brightness": {"label": "Ambient light", "most": 2}
+    },
+    "help": [
+      "Drag to orbit · Scroll to zoom",
+      "← → Change destination · Space to pause",
+      "Esc to close or return to overview"
+    ]
+  },
+  "overview": {"title": "Solar System", "subtitle": "Heliocentric view"},
+  "camera": {"in": "Zoom in", "out": "Zoom out", "reset": "Reset camera"},
+  "body": {
+    "show": "Show data",
+    "hide": "Hide data",
+    "gravity": "Gravity",
+    "radius": "Radius",
+    "altitude": "Altitude",
+    "span": "Span",
+    "temperature": {
+      "surface": "Mean surface temp.",
+      "oneBar": "Mean temp. at 1 bar",
+      "photosphere": "Photosphere",
+      "cabin": "Cabin temp."
+    },
+    "from": "From {parent}",
+    "speed": "Orbital speed",
+    "period": "Orbit period",
+    "details": "Object details"
+  },
+  "details": {
+    "label": "Object details",
+    "close": "Close details",
+    "mass": "Mass",
+    "rotation": "Sidereal rotation",
+    "weight": "Weight on {name}",
+    "yourMass": "Mass (kg)",
+    "relative": "Relative to {parent}",
+    "distance": "Distance",
+    "axes": {"x": "X", "y": "Y", "z": "Z"},
+    "wikipedia": "Wikipedia",
+    "loading": "Loading article…",
+    "unavailable": "Article unavailable. The local facts above are still available.",
+    "open": "Open Wikipedia ↗"
+  },
+  "parents": {
+    "sun": {"short": "Sun", "long": "the Sun"},
+    "earth": {"short": "Earth", "long": "Earth"}
+  },
+  "time": {
+    "now": "Now",
+    "nowLabel": "Reset simulation to now",
+    "slower": "Slower",
+    "faster": "Faster",
+    "play": "Play",
+    "pause": "Pause",
+    "playLabel": "Play or pause (space)",
+    "speed": "Simulation speed",
+    "paused": "Paused",
+    "real": "Real time",
+    "hours": "{value} h/s",
+    "day": "{value} day/s",
+    "days": "{value} days/s",
+    "clock": "{time} UTC"
+  },
+  "scale": "Sizes and distances compressed",
+  "tooltip": "{name}  ·  {gravity}",
+  "units": {
+    "gravity": "{value} m/s²",
+    "km": "{value} km",
+    "about": "≈ {value}",
+    "m": "{value} m",
+    "celsius": "{value} °C",
+    "au": "{value} AU",
+    "speed": "{value} km/s",
+    "minutes": "{value} min",
+    "days": "{value} d",
+    "kg": "kg",
+    "newton": "{value} N"
+  }
+}

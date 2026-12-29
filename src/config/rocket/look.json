@@ -1,0 +1,116 @@
+{
+  "render": {"exposure": 0.95, "maxPixelRatio": 1.5, "farMinM": 2000000, "farRadii": 300, "slowestFrameS": 0.1},
+  "sun": {"elevationDeg": 32, "turnDeg": 50, "eastShare": 0.55, "color": "#fff3e2", "intensity": 3.6, "underClouds": 0.18, "distanceM": 400, "duskWidth": 0.05},
+  "skyLight": {"color": "#c8dcf5", "intensity": 0.5, "inSpace": 0.1, "withoutAir": 0.12, "atNight": 0.3, "reflectionMin": 0.3},
+  "shadow": {"size": 2048, "halfWidthM": 170, "heightM": 190, "belowM": 10, "farM": 900, "bias": -0.0006, "normalBias": 0.4},
+  "reflections": {"groundDim": 0.55, "skyMin": 0.18, "skyRange": 0.62, "spaceColor": [0.004, 0.005, 0.008], "thickAirDensity": 0.005, "blur": 0.015},
+  "world": {
+    "closeUp": [2.5, 9],
+    "mapDetail": {"warpKm": 14, "warpScale": 0.05, "seaFrom": 0.03, "seaTo": 0.05, "seaNoise": 0.12},
+    "airSamples": 18,
+    "airGlow": 2.1,
+    "airGlowFromSpace": 0.62,
+    "airGlowChangeKm": [1, 40],
+    "airTopScaleHeights": 12,
+    "brightness": 1,
+    "nightLight": [0.13, 0.18, 0.3],
+    "sunGlint": [0.35, 0.05],
+    "stars": {"density": 210, "share": 0.0035, "brightness": 2.4},
+    "clouds": {"scale": 0.004, "detail": 0.02, "from": 0.6, "to": 0.82, "coverFrom": 0.3, "coverTo": 0.22, "opacity": 0.94, "systemsScale": 0.0007, "clearBelow": 0.4, "fullAbove": 0.62}
+  },
+  "cameras": {
+    "chase": {"yaw": 0.55, "pitch": 0.08, "zoom": 1, "fov": 44, "distanceStackM": 235, "distanceShipM": 125, "portraitFactor": 1.15, "nearShare": 0.02, "nearMinM": 0.5, "shakeM": 0.28, "panelShare": 1, "highPitch": 0.32, "highPitchFromM": 1500, "highPitchToM": 20000},
+    "pad": {"yaw": 0.5, "pitch": 0, "zoom": 1, "distanceM": 760, "heightM": 7, "aimHeightM": 215, "fov": 40, "maxFov": 75, "nearM": 5, "shakeM": 0, "panelShare": 1},
+    "onboard": {"yaw": 0, "pitch": 0, "zoom": 1, "fov": 72, "minZoom": 0.35, "maxZoom": 1.4, "heightM": 30, "sideM": 6.6, "outwardRad": 0.16, "pitchShare": 0.6, "lookM": 60, "nearM": 0.25, "shakeM": 0.014, "panelShare": 0},
+    "space": {"yaw": 0, "pitch": 0, "zoom": 1, "fov": 44, "maxRiseDeg": 83, "minRiseDeg": 3, "lowestRadii": 0.2, "nearShare": 0.01, "shakeM": 0, "panelShare": 0}
+  },
+  "cameraControl": {"dragSpeed": 0.0045, "onboardDragSpeed": 0.0016, "wheelSpeed": 0.0022, "wheelMaxStep": 60, "minZoom": 0.12, "maxZoom": 12, "maxPitch": 1.5, "minHeightM": 3},
+  "layout": {"narrowPx": 900, "panelShift": 0.07, "panelShiftMaxPx": 110, "narrowLift": 0.08},
+  "path": {
+    "flown": {"color": "#ff9a3d", "opacity": 1, "widthPx": 3.5, "maxPoints": 1600},
+    "ahead": {"color": "#d6f1ff", "opacity": 0.85, "widthPx": 2.5, "maxPoints": 400},
+    "showAheadAboveM": 1000,
+    "markerPx": 26,
+    "placeMarkerPx": 16,
+    "placeColor": "#ffffff"
+  },
+  "engineLight": {"color": "#ffb27a", "intensity": 140000, "inVacuum": 0.4, "belowM": 28, "reachM": 900},
+  "flame": {
+    "lowestPower": 0.35,
+    "boosterRadiusM": 4.3,
+    "shipRadiusM": 3.2,
+    "shipLengthShare": 0.5,
+    "vacuumLengthening": 0.9,
+    "layers": [
+      {"length": 70, "width": 0.92, "spread": -0.35, "open": 1.1, "hot": [2.6, 2.3, 2.2], "cool": [1.5, 0.75, 0.45], "power": 0.75, "diamonds": 1, "dim": 0.45},
+      {"length": 165, "width": 1.03, "spread": 0.5, "open": 6, "hot": [1.5, 0.62, 0.3], "cool": [0.34, 0.2, 0.42], "power": 0.42, "diamonds": 0.25, "dim": 0.72}
+    ]
+  },
+  "smoke": {
+    "maxPuffs": 1500,
+    "puffsPerSecond": 330,
+    "maxPuffsPerFrame": 120,
+    "longestStepS": 1.5,
+    "minAirDensity": 0.005,
+    "visibleHeightM": 60000,
+    "visibleDistanceM": 90000,
+    "glowHeightM": 500,
+    "startRadiusM": 9,
+    "heatFade": 0.03,
+    "heatStrength": 0.35,
+    "steam": {"color": "#f1eee9", "reachM": 420, "speed": 42, "rise": 30, "startSizeM": 7, "endSizeM": [18, 70], "lifeS": [16, 32], "opacity": 0.42, "slowing": 0.55, "lift": 0.5},
+    "dust": {"reachM": 260, "speed": 160, "rise": 14, "startSizeM": 2, "endSizeM": [14, 14], "lifeS": [3, 6], "opacity": 0.16},
+    "trail": {"perSecond": 70, "maxPerFrame": 14, "startSizeM": 10, "endSizeM": [34, 56], "lifeS": [14, 28], "behindBoosterM": 95, "behindShipM": 50, "lengthM": 60, "widthM": 10, "drift": 7}
+  },
+  "booster": {"visibleM": 60000, "turnDelayS": 3, "turnRate": 0.09, "maxTurn": 2.6},
+  "pad": {
+    "riseM": 18,
+    "visibleM": 90000,
+    "tower": {"heightM": 144, "x": -21, "halfWidthM": 6, "bayM": 12, "armHeightM": 72, "color": "#666c74"},
+    "tanks": {"count": 6, "radiusM": 5.5, "heightM": 26, "x": -105, "z": -70, "gapM": 15, "rowGapM": 17},
+    "mount": {"ringRadiusM": 8.4, "ringThicknessM": 1.7, "legs": 6, "legSpreadM": 12.5, "color": "#54585e"},
+    "deck": {"radiusM": 58, "color": "#8c8a85"},
+    "platform": {"radiusM": 150, "thicknessM": 9, "floats": 12, "color": "#767c84"},
+    "groundShadow": {"sizeM": 900, "opacity": 0.42}
+  },
+  "model": {
+    "shipBodyM": 33,
+    "steel": {"color": [168, 171, 176], "contrast": 62, "metalness": 1, "roughness": 0.72, "reflection": 1.15},
+    "boosterSteel": {"rings": 40, "seed": 3, "frost": [[0.05, 0.57], [0.62, 0.9]]},
+    "shipSteel": {"rings": 18, "seed": 8, "frost": [[0.05, 0.42], [0.47, 0.72]]},
+    "tiles": {"size": 11, "shade": 17, "variation": 13, "seed": 5},
+    "boosterEngineRings": [
+      {"count": 3, "radiusM": 1.15, "turn": 0},
+      {"count": 10, "radiusM": 2.75, "turn": 0.1},
+      {"count": 20, "radiusM": 4, "turn": 0.05}
+    ],
+    "nozzle": {"throatM": 0.22, "exitM": 0.65, "lengthM": 1.7},
+    "vacuumNozzle": {"throatM": 0.28, "exitM": 1.15, "lengthM": 2.7},
+    "shipNozzleRadiusM": 1.1,
+    "shipVacuumNozzleRadiusM": 3.05,
+    "hotStageRing": {"heightM": 3.1, "struts": 24},
+    "gridFin": {"fromTopM": 7, "widthM": 5.4, "lengthM": 6, "heightM": 0.95, "cells": 8, "anglesDeg": [90, 180, 0]},
+    "chines": {"anglesRad": [0.55, 2.6, 3.7, 5.75], "sizeM": [1.1, 26, 1.5], "heightM": 16},
+    "aftFlap": {"outlineM": [[0, 0], [4.6, 0.2], [4.9, 3.5], [3.4, 10.2], [0, 13.2]], "thicknessM": 0.5, "heightM": 1.2},
+    "foreFlap": {"outlineM": [[0, 0], [3.1, 1.3], [3.2, 4.4], [1.7, 7.3], [0, 8.2]], "thicknessM": 0.4, "aboveBodyM": 1.5, "turnRad": 0.35, "leanRad": 0.12},
+    "materials": {
+      "chines": {"color": "#a9adb3", "metalness": 0.95, "roughness": 0.42},
+      "dome": {"color": "#8f9399", "metalness": 0.9, "roughness": 0.5},
+      "truss": {"color": "#9a9ea4", "metalness": 0.95, "roughness": 0.4},
+      "fins": {"color": "#5c6067", "metalness": 0.9, "roughness": 0.48},
+      "bottom": {"color": "#17181a", "metalness": 0, "roughness": 0.8},
+      "nozzles": {"color": "#5a5552", "metalness": 0.95, "roughness": 0.35},
+      "tiles": {"metalness": 0.05, "roughness": 0.62},
+      "flaps": {"color": "#1b1c1f", "metalness": 0.1, "roughness": 0.6},
+      "payloadDoor": {"color": "#7b7f86", "metalness": 0.9, "roughness": 0.5}
+    }
+  },
+  "gauges": {"sweepDeg": 250, "radius": 42, "ticks": 5, "heightScalesM": [1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000], "fullG": 6, "lowFuelPercent": 15},
+  "charts": {
+    "flownColor": "#ffb066",
+    "aheadColor": "#9cdcff",
+    "curveFill": "#58a3ff22",
+    "curve": {"width": 240, "height": 70, "radii": 3, "points": 50},
+    "map": {"points": 160, "maxRadii": 14, "minRadii": 1.25, "margin": 1.1, "flownPoints": 200}
+  }
+}

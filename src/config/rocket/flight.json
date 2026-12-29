@@ -1,0 +1,59 @@
+{
+  "start": {"world": "earth", "vehicle": "stack", "goal": "orbit", "thrust": 100, "fuel": 100, "payload": 100, "reserve": true},
+  "limits": {"thrust": [40, 200], "fuel": [10, 100], "payload": [0, 200]},
+  "sliderSteps": {"thrust": 1, "fuel": 1, "payload": 5},
+  "time": {
+    "rates": [1, 2, 5, 10, 25, 100, 500],
+    "startRate": 1,
+    "fastestUnderPower": 25,
+    "rateInOrbit": 25,
+    "countdownS": 4,
+    "ignitionBeforeLiftoffS": 1.6,
+    "panelUpdateS": 0.1
+  },
+  "constants": {"standardGravity": 9.80665, "gasConstant": 8.314462618, "seaLevelPressurePa": 101325},
+  "steps": {
+    "poweredS": 0.05,
+    "coastFraction": 400,
+    "coastMinS": 0.1,
+    "coastMaxS": 20,
+    "pathS": 1,
+    "pathFraction": 60,
+    "pathPoints": 1500,
+    "stopAtRadii": 60
+  },
+  "atmosphere": {"topDensity": 1e-07, "turnDensity": 0.001, "ignoreAboveTops": 2},
+  "orbit": {"minHeightM": 50000, "topFactor": 1.45},
+  "guidance": {
+    "verticalUntilM": 200,
+    "turnRateRadS": 0.03,
+    "minTimeLeftS": 12,
+    "pitchSineMin": -0.2,
+    "pitchSineMax": 0.98,
+    "turnAngleRad": 1.2,
+    "turnExponent": 0.62,
+    "blendFrom": 0.8,
+    "airTurnMinM": 5000,
+    "orbitSpeedTolerance": 0.9999,
+    "shortestCoastS": 20
+  },
+  "throttle": {
+    "maxAcceleration": 39,
+    "dynamicPressureFromPa": 30000,
+    "dynamicPressureRangePa": 30000,
+    "dynamicPressureMin": 0.75,
+    "gravityMultiple": 4,
+    "minAcceleration": 2,
+    "finishS": 3,
+    "finishGravity": 0.4
+  },
+  "compare": {"maxTimeS": 172800, "poweredStepS": 1, "coastStepS": 20},
+  "display": {
+    "personKg": 70,
+    "highG": 3,
+    "speedMargin": 1.12,
+    "aheadPoints": 300,
+    "aheadMaxRadii": 60,
+    "aheadMinSpin": 1000000
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "storageKey": "gravityexp.introSeen",
+  "longestWaitS": 6,
+  "orbitsDrawnS": 3.5,
+  "keepAwayRadii": 1.5,
+  "portraitFactor": 0.8,
+  "pictureLift": 0.12,
+  "shots": [
+    {
+      "body": "sun", "startS": 0, "endS": 5,
+      "from": {"distance": 250, "turnDeg": -35, "riseDeg": 42},
+      "to": {"distance": 175, "turnDeg": -12, "riseDeg": 30},
+      "text": "Everything here moves by gravity"
+    },
+    {
+      "body": "neptune", "startS": 7.2, "endS": 9,
+      "from": {"distance": 7, "turnDeg": 55, "riseDeg": 12},
+      "to": {"distance": 5.6, "turnDeg": 30, "riseDeg": 8},
+      "text": "Real orbits, from today's date"
+    },
+    {
+      "body": "saturn", "startS": 11, "endS": 13.2,
+      "from": {"distance": 17, "turnDeg": 60, "riseDeg": 16},
+      "to": {"distance": 14, "turnDeg": 30, "riseDeg": 9},
+      "text": "Real orbits, from today's date"
+    },
+    {
+      "body": "jupiter", "startS": 15.2, "endS": 17.2,
+      "from": {"distance": 12, "turnDeg": -55, "riseDeg": 10},
+      "to": {"distance": 9.6, "turnDeg": -28, "riseDeg": 6},
+      "text": "Every world pulls with a different force"
+    },
+    {
+      "body": "mars", "startS": 19, "endS": 20.6,
+      "from": {"distance": 2.6, "turnDeg": -50, "riseDeg": 12},
+      "to": {"distance": 2.1, "turnDeg": -25, "riseDeg": 8},
+      "text": "How much thrust does it take to leave?"
+    },
+    {
+      "body": "earth", "startS": 23, "endS": 24.5,
+      "from": {"distance": 4.6, "turnDeg": 52, "riseDeg": 14},
+      "to": {"distance": 4.6, "turnDeg": 50.5, "riseDeg": 14},
+      "text": ""
+    }
+  ],
+  "launchWorld": "earth",
+  "texts": {
+    "label": "Introduction",
+    "gravity": "{name} · {gravity} m/s²",
+    "skip": "Skip",
+    "title": "GravityExp",
+    "summary": "Fly through the solar system, or launch a rocket and see if it has the power to leave.",
+    "launch": "Launch a rocket",
+    "explore": "Explore the solar system",
+    "again": "Watch the intro"
+  }
+}

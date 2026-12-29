@@ -1,0 +1,31 @@
+{
+  "name": "Starship V3",
+  "maker": "SpaceX",
+  "diameterM": 9,
+  "chamberPressurePa": 35000000,
+  "engines": {
+    "raptor": {"name": "Raptor 3", "ispVacuum": 350, "ispSeaLevel": 330, "thrustSeaLevelN": 2451663},
+    "raptorVacuum": {"name": "Raptor Vacuum", "ispVacuum": 380, "exitAreaM2": 4.5, "thrustVacuumN": 2696829}
+  },
+  "stages": {
+    "booster": {"name": "Super Heavy", "lengthM": 72.3, "dryT": 275, "propellantT": 3650, "landingReserveT": 150, "engines": {"raptor": 33}},
+    "ship": {
+      "name": "Starship",
+      "lengthM": 52.1,
+      "dryT": 100,
+      "propellantT": 1600,
+      "landingReserveT": 50,
+      "engines": {"raptor": 3, "raptorVacuum": 3}
+    }
+  },
+  "reference": {"flight": "Flight 16, 21 Dec 2026", "boosterCutoffS": 138, "shipCutoffS": 488},
+  "sources": [
+    {"label": "Super Heavy", "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy"},
+    {"label": "Starship", "url": "https://en.wikipedia.org/wiki/SpaceX_Starship"},
+    {"label": "Raptor", "url": "https://en.wikipedia.org/wiki/SpaceX_Raptor"},
+    {"label": "Flight 16", "url": "https://www.starbaseevents.com/flights/16"},
+    {"label": "NASA planetary fact sheets", "url": "https://nssdc.gsfc.nasa.gov/planetary/planetfact.html"}
+  ],
+  "engineModel": {"exhaustHeatRatio": 1.2, "vacuumThrustCoefficient": 1.87, "separatedFlowEfficiency": 0.93},
+  "drag": {"machPoints": [[0, 0.3], [0.7, 0.3], [1.1, 0.55], [4, 0.28]], "emptyBoosterCoefficient": 0.5}
+}
