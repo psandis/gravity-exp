@@ -180,7 +180,7 @@ To change a text or a setting, edit the JSON files in `src/config`.
 
 - React 19
 - Vite 8
-- Three.js 0.184
+- Three.js 0.188
 - React Three Fiber 9
 - drei 10
 

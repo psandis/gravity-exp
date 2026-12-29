@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1 - 2026-12-29
+
+### Changed
+
+- All packages updated, including Three.js 0.188, React 19.3 and Vite 8.4
+- Package versions are written in `package.json` instead of `latest`
+- GitHub Pages deployment uses Node 26 and the current versions of its actions
+
+### Security
+
+- Known vulnerabilities in Vite, cross-spawn, PostCSS, nanoid, source-map-js and fflate are fixed by the updates
+
 ## 0.3.0 - 2026-12-29
 
 ### Added
